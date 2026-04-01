@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AkashPP Online Compiler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ide-layout">
+        
+        <!-- Top Navigation Bar -->
+        <nav class="ide-navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">⚡</span> AkashPP Online Compiler IDE
+            </div>
+            <div class="nav-actions">
+                <button id="btnStart" class="btn-execute">▶ Compile & Execute</button>
+            </div>
+        </nav>
+
+        <div class="ide-body">
+            
+            <!-- Left Sidebar Navigation -->
+            <aside class="ide-sidebar">
+                <div class="icon active" title="Files">📁</div>
+                <div class="icon" title="Search">🔍</div>
+                <div class="icon" title="Source Control">🔀</div>
+                <div class="icon" title="Extensions">📦</div>
+                <div class="spacer"></div>
+                <div class="icon" title="Settings">⚙️</div>
+            </aside>
+
+            <!-- Main Workspace Container -->
+            <main class="ide-workspace">
+                
+                <!-- Left Pane: Code Editor -->
+                <div class="pane editor-pane">
+                    <div class="pane-header">
+                        <div class="file-tab active">main.akash</div>
+                    </div>
+                    <div class="editor-content">
+                        <div class="line-numbers">
+                            1<br>2<br>3<br>4<br>5<br>6
+                        </div>
+                        <textarea id="sourceCode" spellcheck="false">int a
+float b
+a = b + 2</textarea>
+                    </div>
+                </div>
+                
+                <!-- Right Pane: Multi-Phase Terminal -->
+                <div class="pane output-pane">
+                    <div class="pane-header terminal-header">
+                        <div class="file-tab tab-phase active" data-target="p1">1. Lexer</div>
+                        <div class="file-tab tab-phase" data-target="p2">2. Parser</div>
+                        <div class="file-tab tab-phase" data-target="p3">3. Semantic</div>
+                        <div class="file-tab tab-phase" data-target="p4">4. TAC</div>
+                        <div class="file-tab tab-phase" data-target="p5">5. Optimize</div>
+                        <div class="file-tab tab-phase" data-target="p6">6. Assembly</div>
+                    </div>
+                    
+                    <div class="terminal-content">
+                        <!-- Output Views -->
+                        <div id="p1" class="phase-view active">
+                            <div class="placeholder">Hit Compile & Execute to analyze tokens.</div>
+                        </div>
+                        <div id="p2" class="phase-view"></div>
+                        <div id="p3" class="phase-view"></div>
+                        <div id="p4" class="phase-view"></div>
+                        <div id="p5" class="phase-view"></div>
+                        <div id="p6" class="phase-view"></div>
+                    </div>
+
+                    <!-- Sticky Bottom Console Logger -->
+                    <div id="compilerStatus" class="console-footer ready">
+                        [Compiler Ready] Waiting for instructions...
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="compiler.js"></script>
+</body>
+</html>
